@@ -1,0 +1,29 @@
+syntax = "proto3";
+package user;
+service UserService {
+  rpc Register (RegisterRequest) returns (AuthResponse) {}
+  rpc Login (LoginRequest) returns (AuthResponse) {}
+  rpc GetMe (GetMeRequest) returns (UserMessage) {}
+}
+message UserMessage {
+  string id = 1;
+  string fullName = 2;
+  string email = 3;
+  string createdAt = 4;
+}
+message RegisterRequest {
+  string fullName = 1;
+  string email = 2;
+  string password = 3;
+}
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+message AuthResponse {
+  UserMessage user = 1;
+  string token = 2;
+}
+message GetMeRequest {
+  string token = 1;
+}

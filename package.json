@@ -1,0 +1,27 @@
+{
+    "name": "media-for-you",
+    "version": "1.0.0",
+    "description": "GraphQL API Microservices System - Tran Quang Huy",
+    "main": "api-gateway/server.js",
+    "scripts": {
+        "migrate": "knex migrate:latest",
+        "seed": "knex seed:run",
+        "dev": "concurrently \"node services/user-service.js\" \"node services/media-service.js\" \"node api-gateway/server.js\""
+    },
+    "dependencies": {
+        "@apollo/server": "^4.10.0",
+        "@grpc/grpc-js": "^1.10.0",
+        "@grpc/proto-loader": "^0.7.12",
+        "bcryptjs": "^2.4.3",
+        "graphql-tag": "^2.12.6",
+        "concurrently": "^7.6.0",
+        "dotenv": "^16.4.5",
+        "graphql": "^16.8.1",
+        "cors": "^2.8.5",
+        "express": "^4.19.2",
+        "jsonwebtoken": "^9.0.2",
+        "knex": "^3.1.0",
+        "pg": "^8.11.3",
+        "uuid": "^9.0.1"
+    }
+}

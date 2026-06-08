@@ -1,0 +1,90 @@
+syntax = "proto3";
+package media;
+service MediaService {
+  rpc GetSongs (PageRequest) returns (SongPageResponse) {}
+  rpc GetSong (IdRequest) returns (SongMessage) {}
+  rpc CreatePlaylist (CreatePlaylistRequest) returns (PlaylistSummaryMessage) {}
+  rpc GetMyPlaylists (UserIdRequest) returns (PlaylistSummaryList) {}
+  rpc GetPlaylist (PlaylistRequest) returns (PlaylistMessage) {}
+  rpc UpdatePlaylist (UpdatePlaylistRequest) returns (PlaylistSummaryMessage) {}
+  rpc DeletePlaylist (IdRequest) returns (DeleteResponse) {}
+  rpc AddSongToPlaylist (SongPlaylistRequest) returns (PlaylistMessage) {}
+  rpc RemoveSongFromPlaylist (SongPlaylistRequest) returns (PlaylistMessage) {}
+}
+message SongMessage {
+  string id = 1;
+  string title = 2;
+  string artist = 3;
+  int32 durationSeconds = 4;
+  string genre = 5;
+  string audioUrl = 6;
+  string createdAt = 7;
+}
+message PageInfo {
+  int32 page = 1;
+  int32 limit = 2;
+  int32 total = 3;
+  int32 totalPages = 4;
+}
+message SongPageResponse {
+  repeated SongMessage items = 1;
+  PageInfo pageInfo = 2;
+}
+message PlaylistSummaryMessage {
+  string id = 1;
+  string userId = 2;
+  string name = 3;
+  string description = 4;
+  bool isPublic = 5;
+  string createdAt = 6;
+}
+message PlaylistMessage {
+  string id = 1;
+  string userId = 2;
+  string name = 3;
+  string description = 4;
+  bool isPublic = 5;
+  string createdAt = 6;
+  repeated SongMessage songs = 7;
+}
+message CreatePlaylistRequest {
+  string userId = 1;
+  string name = 2;
+  string description = 3;
+  bool isPublic = 4;
+}
+message UpdatePlaylistRequest {
+  string id = 1;
+  string userId = 2;
+  string name = 3;
+  string description = 4;
+  bool isPublic = 5;
+  bool hasName = 6;
+  bool hasDescription = 7;
+  bool hasIsPublic = 8;
+}
+message SongPlaylistRequest {
+  string playlistId = 1;
+  string songId = 2;
+  string userId = 3;
+}
+message PageRequest {
+  int32 page = 1;
+  int32 limit = 2;
+}
+message IdRequest {
+  string id = 1;
+}
+message UserIdRequest {
+  string userId = 1;
+}
+message PlaylistRequest {
+  string id = 1;
+  string userId = 2;
+}
+message PlaylistSummaryList {
+  repeated PlaylistSummaryMessage items = 1;
+}
+message DeleteResponse {
+  bool success = 1;
+}
